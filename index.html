@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Maestra de Administración y Scripting en Linux</title>
+</head>
+<body>
+    <h1>Guía Maestra de Administración y Scripting en Linux</h1>
+
+    <h2>1 Introducción</h2>
+    <p>Este manual proporciona una guía integral para la administración y scripting en Linux, diseñada para
+        servir como bitácora de aprendizaje y consulta rápida.</p>
+
+    <h2>2 Comandos Básicos (Navegación y Archivos)</h2>
+
+    <h3>2.1 Gestión de directorios</h3>
+
+    <h4>2.1.1 ls - Listar directorios</h4>
+    <p>Descripción: Lista los archivos y directorios en el directorio actual.</p>
+    <ul>
+        <li>Ejemplo 1: <code>ls -l</code> (muestra detalles como permisos, tamaño, fecha)</li>
+        <li>Ejemplo 2: <code>ls -a</code> (muestra archivos ocultos)</li>
+        <li>Ejemplo 3: <code>ls -lh</code> (muestra el tamaño de los archivos en formato legible por humanos)</li>
+    </ul>
+
+    <h4>2.1.2 cd - Cambiar directorio</h4>
+    <p>Descripción: Cambia el directorio actual.</p>
+    <ul>
+        <li>Ejemplo 1: <code>cd /home/usuario/Documentos</code> (cambia al directorio Documentos)</li>
+        <li>Ejemplo 2: <code>cd ..</code> (sube un nivel en la jerarquía de directorios)</li>
+        <li>Ejemplo 3: <code>cd</code> (regresa al directorio de inicio del usuario)</li>
+    </ul>
+
+    <h4>2.1.3 mkdir - Crear directorio</h4>
+    <p>Descripción: Crea un nuevo directorio.</p>
+    <ul>
+        <li>Ejemplo 1: <code>mkdir NuevoDirectorio</code> (crea un directorio llamado NuevoDirectorio)</li>
+        <li>Ejemplo 2: <code>mkdir -p Directorio/Subdirectorio</code> (crea directorios anidados)</li>
+        <li>Ejemplo 3: <code>mkdir -m 755 DirectorioProtegido</code> (crea un directorio con permisos específicos)</li>
+    </ul>
+
+    <h4>2.1.4 pwd - Imprimir directorio de trabajo</h4>
+    <p>Descripción: Imprime el directorio de trabajo actual.</p>
+    <ul>
+        <li>Ejemplo 1: <code>pwd</code> (muestra la ruta completa del directorio actual)</li>
+        <li>Ejemplo 2: <code>pwd -P</code> (muestra la ruta física, resolviendo enlaces simbólicos)</li>
+    </ul>
+
+    <h3>2.2 Manipulación de archivos</h3>
+
+    <h4>2.2.1 cp - Copiar archivos</h4>
+    <p>Descripción: Copia archivos y directorios.</p>
+    <ul>
+        <li>Ejemplo 1: <code>cp archivo.txt copia.txt</code> (copia un archivo)</li>
+        <li>Ejemplo 2: <code>cp -r Directorio CopiaDirectorio</code> (copia un directorio recursivamente)</li>
+        <li>Ejemplo 3: <code>cp archivo.txt /ruta/a/destino/</code> (copia un archivo a otro directorio)</li>
+    </ul>
+
+    <h4>2.2.2 mv - Mover archivos</h4>
+    <p>Descripción: Mueve o renombra archivos y directorios.</p>
+    <ul>
+        <li>Ejemplo 1: <code>mv archivo.txt nuevo_nombre.txt</code> (renombra un archivo)</li>
+        <li>Ejemplo 2: <code>mv archivo.txt /ruta/a/destino/</code> (mueve un archivo a otro directorio)</li>
+        <li>Ejemplo 3: <code>mv Directorio /ruta/a/nueva_ubicacion/</code> (mueve un directorio)</li>
+    </ul>
+
+    <h4>2.2.3 rm - Eliminar archivos</h4>
+    <p>Descripción: Elimina archivos y directorios.</p>
+    <ul>
+        <li>Ejemplo 1: <code>rm archivo.txt</code> (elimina un archivo)</li>
+        <li>Ejemplo 2: <code>rm -r Directorio</code> (elimina un directorio recursivamente)</li>
+        <li>Ejemplo 3: <code>rm -f archivo.txt</code> (elimina un archivo sin preguntar)</li>
+    </ul>
+
+    <h4>2.2.4 touch - Crear o actualizar archivos</h4>
+    <p>Descripción: Crea un archivo vacío o actualiza la fecha de modificación.</p>
+    <ul>
+        <li>Ejemplo 1: <code>touch nuevo_archivo.txt</code> (crea un archivo vacío)</li>
+        <li>Ejemplo 2: <code>touch archivo.txt</code> (actualiza la fecha de modificación)</li>
+        <li>Ejemplo 3: <code>touch -t 202312310000 archivo.txt</code> (establece una fecha específica)</li>
+    </ul>
+
+    <h4>2.2.5 cat - Mostrar contenido de archivos</h4>
+    <p>Descripción: Muestra el contenido de un archivo.</p>
+    <ul>
+        <li>Ejemplo 1: <code>cat archivo.txt</code> (muestra el contenido del archivo)</li>
+        <li>Ejemplo 2: <code>cat archivo1.txt archivo2.txt</code> (concatena y muestra el contenido de varios archivos)</li>
+        <li>Ejemplo 3: <code>cat archivo.txt | less</code> (muestra el contenido paginado)</li>
+    </ul>
+
+    <h3>2.3 Ayuda y manuales</h3>
+
+    <h4>2.3.1 man - Manual del comando</h4>
+    <p>Descripción: Muestra el manual de un comando.</p>
+    <ul>
+        <li>Ejemplo 1: <code>man ls</code> (muestra el manual del comando ls)</li>
+        <li>Ejemplo 2: <code>man -k palabra_clave</code> (busca comandos relacionados con una palabra clave)</li>
+        <li>Ejemplo 3: <code>man 5 passwd</code> (muestra la página del manual para el archivo passwd)</li>
+    </ul>
+
+    <h4>2.3.2 help - Ayuda del comando</h4>
+    <p>Descripción: Muestra la ayuda de un comando (si está disponible).</p>
+    <ul>
+        <li>Ejemplo 1: <code>help cd</code> (muestra la ayuda del comando cd)</li>
+        <li>Ejemplo 2: <code>help help</code> (muestra la ayuda del comando help)</li>
+        <li>Ejemplo 3: <code>comando --help</code> (muestra las opciones del comando)</li>
+    </ul>
+
+    <h2>3 Comandos Avanzados (Sistema y Filtros)</h2>
+
+    <h3>3.1 Permisos y dueños</h3>
+
+    <h4>3.1.1 chmod - Cambiar permisos</h4>
+    <p>Descripción: Cambia los permisos de un archivo o directorio.</p>
+    <ul>
+        <li>Ejemplo 1: <code>chmod 755 script.sh</code> (establece permisos de ejecución para el propietario)</li>
+        <li>Ejemplo 2: <code>chmod +x script.sh</code> (añade permiso de ejecución para todos)</li>
+        <li>Ejemplo 3: <code>chmod -R 644 Directorio</code> (cambia permisos recursivamente)</li>
+    </ul>
+
+    <h4>3.1.2 chown - Cambiar propietario</h4>
+    <p>Descripción: Cambia el propietario y/o grupo de un archivo o directorio.</p>
+    <ul>
+        <li>Ejemplo 1: <code>chown usuario archivo.txt</code> (cambia el propietario)</li>
+        <li>Ejemplo 2: <code>chown usuario:grupo archivo.txt</code> (cambia propietario y grupo)</li>
+        <li>Ejemplo 3: <code>chown -R usuario:grupo Directorio</code> (cambia recursivamente)</li>
+    </ul>
+
+    <h3>3.2 Filtros y tuberías</h3>
+
+    <h4>3.2.1 grep - Buscar patrones</h4>
+    <p>Descripción: Busca patrones en archivos.</p>
+    <ul>
+        <li>Ejemplo 1: <code>grep "palabra" archivo.txt</code> (busca la palabra en el archivo)</li>
+        <li>Ejemplo 2: <code>grep -i "Palabra" archivo.txt</code> (ignora mayúsculas/minúsculas)</li>
+        <li>Ejemplo 3: <code>grep -r "palabra" Directorio</code> (busca recursivamente)</li>
+    </ul>
+
+    <h4>3.2.2 find - Buscar archivos</h4>
+    <p>Descripción: Busca archivos y directorios.</p>
+    <ul>
+        <li>Ejemplo 1: <code>find . -name "archivo.txt"</code> (busca un archivo por nombre)</li>
+        <li>Ejemplo 2: <code>find / -size +10M</code> (busca archivos mayores a 10MB)</li>
+        <li>Ejemplo 3: <code>find . -type d</code> (busca solo directorios)</li>
+    </ul>
+
+    <h4>3.2.3 head - Mostrar primeras líneas</h4>
+    <p>Descripción: Muestra las primeras líneas de un archivo.</p>
+    <ul>
+        <li>Ejemplo 1: <code>head archivo.txt</code> (muestra las primeras 10 líneas)</li>
+        <li>Ejemplo 2: <code>head -n 20 archivo.txt</code> (muestra las primeras 20 líneas)</li>
+        <li>Ejemplo 3: <code>head -c 50 archivo.txt</code> (muestra los primeros 50 bytes)</li>
+    </ul>
+
+    <h4>3.2.4 tail - Mostrar últimas líneas</h4>
+    <p>Descripción: Muestra las últimas líneas de un archivo.</p>
+    <ul>
+        <li>Ejemplo 1: <code>tail archivo.txt</code> (muestra las últimas 10 líneas)</li>
+        <li>Ejemplo 2: <code>tail -f archivo.log</code> (sigue el archivo en tiempo real)</li>
+        <li>Ejemplo 3: <code>tail -n 5 archivo.txt</code> (muestra las últimas 5 líneas)</li>
+    </ul>
+
+    <h4>3.2.5 sort - Ordenar líneas</h4>
+    <p>Descripción: Ordena las líneas de un archivo.</p>
+    <ul>
+        <li>Ejemplo 1: <code>sort archivo.txt</code> (ordena alfabéticamente)</li>
+        <li>Ejemplo 2: <code>sort -n archivo.txt</code> (ordena numéricamente)</li>
+        <li>Ejemplo 3: <code>sort -r archivo.txt</code> (ordena en orden inverso)</li>
+    </ul>
+
+    <h4>3.2.6 wc - Contar líneas, palabras, caracteres</h4>
+    <p>Descripción: Cuenta líneas, palabras y caracteres.</p>
+    <ul>
+        <li>Ejemplo 1: <code>wc archivo.txt</code> (cuenta líneas, palabras y caracteres)</li>
+        <li>Ejemplo 2: <code>wc -l archivo.txt</code> (cuenta solo las líneas)</li>
+        <li>Ejemplo 3: <code>wc -w archivo.txt</code> (cuenta solo las palabras)</li>
+    </ul>
+
+    <h3>3.3 Procesos y red</h3>
+
+    <h4>3.3.1 top - Monitor de procesos en tiempo real</h4>
+    <p>Descripción: Muestra los procesos en tiempo real.</p>
+    <ul>
+        <li>Ejemplo 1: <code>top</code> (muestra los procesos ordenados por uso de CPU)</li>
+        <li>Ejemplo 2: <code>top -u usuario</code> (muestra los procesos de un usuario específico)</li>
+    </ul>
+
+    <h4>3.3.2 ps - Instantánea de los procesos</h4>
+    <p>Descripción: Muestra una instantánea de los procesos.</p>
+    <ul>
+        <li>Ejemplo 1: <code>ps aux</code> (muestra todos los procesos)</li>
+        <li>Ejemplo 2: <code>ps -ef | grep proceso</code> (busca un proceso específico)</li>
+    </ul>
+
+    <h4>3.3.3 kill - Terminar un proceso</h4>
+    <p>Descripción: Envía una señal a un proceso para terminarlo.</p>
+    <ul>
+        <li>Ejemplo 1: <code>kill PID</code> (termina un proceso por su PID)</li>
+        <li>Ejemplo 2: <code>kill -9 PID</code> (termina un proceso a la fuerza)</li>
+        <li>Ejemplo 3: <code>killall nombre_proceso</code> (termina todos los procesos con ese nombre)</li>
+    </ul>
+
+    <h2>4 Programación Shell (Bash Scripting)</h2>
+
+    <h3>4.1 Estructura de un script</h3>
+    <pre><code>
+#!/bin/bash
+# Comentario: Este es un script de ejemplo
+echo "Hola, mundo!"
+</code></pre>
+
+    <h3>4.2 Uso de variables y paso de argumentos</h3>
+    <pre><code>
+#!/bin/bash
+nombre=$1
+echo "Hola, $nombre!"
+</code></pre>
+    <p>Ejecución: <code>./script.sh Juan</code></p>
+
+    <h3>4.3 Estructuras de control</h3>
+
+    <h4>4.3.1 if-else</h4>
+    <pre><code>
+#!/bin/bash
+if [ $1 -gt 10 ]; then
+  echo "El número es mayor que 10"
+else
+  echo "El número es menor o igual que 10"
+fi
+</code></pre>
+
+    <h4>4.3.2 for</h4>
+    <pre><code>
+#!/bin/bash
+for i in {1..5}; do
+  echo "Número: $i"
+done
+</code></pre>
+
+    <h4>4.3.3 while</h4>
+    <pre><code>
+#!/bin/bash
+i=1
+while [ $i -le 5 ]; do
+  echo "Número: $i"
+  i=$((i+1))
+done
+</code></pre>
+
+    <h3>4.4 Creación de un script funcional</h3>
+
+    <h4>4.4.1 Backup automatizado</h4>
+    <pre><code>
+#!/bin/bash
+# Script para hacer un backup del directorio /var/www
+tar -czvf backup-$(date +%Y%m%d).tar.gz /var/www
+echo "Backup completado"
+</code></pre>
+
+    <h4>4.4.2 Script para monitorear el uso de disco</h4>
+    <pre><code>
+#!/bin/bash
+# Script para monitorear el uso de disco
+df -h | awk '$NF=="/"{printf "Espacio usado: %.1f%%\n", $5}'
+</code></pre>
+
+    <h2>5 Guía de Diagnóstico (Errores Comunes)</h2>
+
+    <h3>5.1 Permission denied</h3>
+    <p>Causa: El usuario no tiene permisos para ejecutar o acceder al archivo. Solución: Usar sudo o cambiar
+        los permisos con chmod.</p>
+    <pre><code>chmod +x script.sh</code></pre>
+
+    <h3>5.2 Command not found</h3>
+    <p>Causa: El comando no está en el $PATH o hay un error de tipeo. Solución: Verificar el $PATH o corregir
+        el nombre del comando.</p>
+    <pre><code>export PATH=$PATH:/ruta/al/comando</code></pre>
+
+    <h3>5.3 No such file or directory</h3>
+    <p>Causa: La ruta al archivo o directorio es incorrecta. Solución: Verificar la ruta relativa o absoluta.</p>
+    <pre><code>cd /ruta/correcta/al/directorio</code></pre>
+
+    <h3>5.4 Directory not empty</h3>
+    <p>Causa: Se intenta eliminar un directorio que contiene archivos. Solución: Usar <code>rm -r</code> para eliminar
+        recursivamente.</p>
+    <pre><code>rm -r Directorio</code></pre>
+
+    <h3>5.5 Argument list too long</h3>
+    <p>Causa: Demasiados argumentos pasados a un comando. Solución: Usar <code>find -exec</code> o <code>xargs</code>.</p>
+    <pre><code>find . -name "*.txt" -print0 | xargs -0 rm</code></pre>
+
+    <h3>5.6 Segmentation fault</h3>
+    <p>Causa: Error de acceso a memoria en un programa. Solución: Recompilar o reinstalar el programa.</p>
+
+    <h3>5.7 No space left on device</h3>
+    <p>Causa: Disco duro lleno. Solución: Eliminar archivos innecesarios.</p>
+
+    <h3>5.8 Too many open files</h3>
+    <p>Causa: Demasiados archivos abiertos por un proceso. Solución: Aumentar el límite de archivos abiertos.</p>
+
+    <h2>6 Tuberías y Redireccionamientos</h2>
+
+    <h3>6.1 Concepto de Standard Input (stdin), Standard Output (stdout) y Standard Error (stderr)</h3>
+    <ul>
+        <li>stdin: Entrada estándar (teclado).</li>
+        <li>stdout: Salida estándar (pantalla).</li>
+        <li>stderr: Salida de error estándar (pantalla).</li>
+    </ul>
+
+    <h3>6.2 Uso de operadores</h3>
+    <ul>
+        <li><code>|</code> (pipe): Redirige la salida de un comando a la entrada de otro.</li>
+        <li><code>></code> (sobrescribir): Redirige la salida de un comando a un archivo, sobrescribiéndolo.</li>
+        <li><code>>></code> (añadir): Redirige la salida de un comando a un archivo, añadiéndola.</li>
+        <li><code>2></code> (redireccionar errores): Redirige los errores a un archivo.</li>
+    </ul>
+
+    <h3>6.3 Ejemplos Obligatorios de Administración</h3>
+
+    <ol>
+        <li>Filtro combinado (ls + grep): Buscar archivos de configuración específicos.
+            <pre><code>ls /etc | grep "network"</code></pre>
+        </li>
+        <li>Conteo y ordenamiento (cat + sort + wc): Contar cuántas líneas únicas de configuración existen.
+            <pre><code>cat /etc/passwd | sort | wc -l</code></pre>
+        </li>
+        <li>Registro de errores (stderr): Intentar acceder a un sitio prohibido y guardar el log.
+            <pre><code>ls /root/privado 2> errores.log</code></pre>
+        </li>
+    </ol>
+
+    <h2>7 Anexo de Transparencia IA</h2>
+    <ul>
+        <li><h4>IA utilizada:</h4> Gemini 1.5 y Dola</li>
+        <li><h4>Prompt (instrucción) exacto enviado a la IA:</h4>"Generar un manual en base a las instrucciones del archivo adjunto, que contemple lo siguiente: una seccion de comandos basicos incluidos 2 a 3 ejemplos desde la terminal, luego comandos avanzados, tb con 2 a 3 ejemplos. Otra seccion conexplicacion de programacion shell, con ejemplos para cada estructura de programacion, con ejemplos sencillos pero relacionados la administracion del sistema, otra seccion con una lista de errores que nos puede enviar el sistema y cual su solucion y porque ocurre, por ultimo una seccion de tuberias con ejemplos. ademas de estos instructivos, sintaxis LaTex(documento compilado sin errores, uso correcto de etiquitas y secciones ), contenido tecnico(todos los comandos incluyendo descripcion y 2 ejemplos funcionales), guía de errores(diagnosticos claros y soluciones precisas), shell scripting(funcionales con logica de programacion clara), . Todo este manual generar en formato latex".
+		<li><h4>Qué parte del manual fue generada o corregida por la IA: </h4>Estructura completa del código fuente en LaTeX, organización de secciones (I a V) y maquetación de tablas.Redacción de las descripciones técnicas de los comandos, creación de scripts funcionales de backup y ejemplos específicos de tuberías/redireccionamiento.
+	</UL>
+</body>
+
+</html>	
